@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS facility_usage (
    ```bash
    mysql -h caboose.proxy.rlwy.net -P 44225 -u root -p
    ```
-   - 비밀번호 입력: `OYtPVGecIvjzArpQfMWwRNyyXnEfsXaD`
+   - 비밀번호 입력: `your_password_here`
 
 3. **데이터베이스 선택**
    ```sql
@@ -99,7 +99,7 @@ node scripts/create-tables.js
 - **Host**: `caboose.proxy.rlwy.net`
 - **Port**: `44225`
 - **User**: `root`
-- **Password**: `OYtPVGecIvjzArpQfMWwRNyyXnEfsXaD`
+- **Password**: `your_password_here`
 - **Database**: `railway`
 
 ---
