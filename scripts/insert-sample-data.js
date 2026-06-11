@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * Railway MySQL에 리뷰 시스템 샘플 데이터 삽입 스크립트
  * 
@@ -41,12 +42,12 @@ try {
 // Railway DB 연결 설정
 // API 라우트와 동일한 DB 사용 (app/api/facilities/route.ts 참고)
 const dbConfig = {
-  host: process.env.RAILWAY_HOST || "caboose.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST || process.env.RAILWAY_HOST,
   port: Number(process.env.RAILWAY_PORT) || 51173,
   user: process.env.RAILWAY_USER || "root",
   password:
     process.env.RAILWAY_PASSWORD ||
-    "OYtPVGecIvjzArpQfMWwRNyyXnEfsXaD",
+    process.env.RAILWAY_PASSWORD,
   database: process.env.RAILWAY_DATABASE || "railway",
 }
 

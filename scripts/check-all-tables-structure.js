@@ -1,10 +1,11 @@
+require("dotenv").config();
 /**
  * Railway DB의 모든 테이블 구조 확인
  */
 
 const mysql = require("mysql2/promise")
 
-const connectionUrl = 'mysql://root:lRzqwghWSchqdRyErESveHwVyKYUfhME@nozomi.proxy.rlwy.net:51173/railway';
+const connectionUrl = 'mysql://root:process.env.RAILWAY_PASSWORD@process.env.RAILWAY_HOST:51173/railway';
 
 function parseConnectionString(url) {
   const match = url.match(/mysql:\/\/([^:]+):([^@]+)@([^:]+):(\d+)\/(.+)/);

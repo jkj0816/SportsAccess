@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * Railway DB에 모든 예시 데이터 삽입
  * - facility_usage: 사용자별 이용 내역
@@ -9,19 +10,19 @@ const mysql = require("mysql2/promise")
 
 // API가 사용하는 DB (시설 정보)
 const apiDbConfig = {
-  host: "caboose.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST,
   port: 44225,
   user: "root",
-  password: "OYtPVGecIvjzArpQfMWwRNyyXnEfsXaD",
+  password: process.env.RAILWAY_PASSWORD,
   database: "railway",
 }
 
 // Railway 인터페이스 DB (리뷰, 이용 내역, 요청 저장)
 const railwayDbConfig = {
-  host: "nozomi.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST,
   port: 51173,
   user: "root",
-  password: "lRzqwghWSchqdRyErESveHwVyKYUfhME",
+  password: process.env.RAILWAY_PASSWORD,
   database: "railway",
 }
 

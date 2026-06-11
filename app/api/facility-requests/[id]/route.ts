@@ -1,24 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import mysql from 'mysql2/promise'
-
-// Railway DB 설정 (51173 포트 - 통합 DB)
-// Vercel 환경 변수: RAILWAY_HOST, RAILWAY_PORT, RAILWAY_USER, RAILWAY_PASSWORD, RAILWAY_DATABASE
-// createConnection에서는 connectTimeout만 지원됨
-const dbConfig = {
-  host: process.env.RAILWAY_HOST || process.env.RAILWAY_REVIEWS_HOST || "nozomi.proxy.rlwy.net",
-  port: Number(process.env.RAILWAY_PORT || process.env.RAILWAY_REVIEWS_PORT) || 51173,
-  user: process.env.RAILWAY_USER || process.env.RAILWAY_REVIEWS_USER || "root",
-  password: process.env.RAILWAY_PASSWORD || process.env.RAILWAY_REVIEWS_PASSWORD || "lRzqwghWSchqdRyErESveHwVyKYUfhME",
-  database: process.env.RAILWAY_DATABASE || process.env.RAILWAY_REVIEWS_DATABASE || "railway",
-  connectTimeout: 10000,
-}
+import { query } from '@/src/lib/db'
 
 // GET: 특정 요청 상세 조회
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  let connection
   try {
     const { id } = await params
     const userId = request.headers.get('x-user-id')
@@ -30,10 +17,8 @@ export async function GET(
       )
     }
 
-    connection = await mysql.createConnection(dbConfig)
-
     // 관리자 확인
-    const [users] = await connection.execute(
+    const users = await query(
       'SELECT user_id_email FROM users WHERE id = ?',
       [userId]
     )
@@ -46,7 +31,7 @@ export async function GET(
     }
 
     // 요청 조회
-    const [requests] = await connection.execute(
+    const requests = await query(
       `SELECT 
         fr.*,
         u.name as user_name,
@@ -115,8 +100,6 @@ export async function GET(
       { message: '요청 조회 중 오류가 발생했습니다.' },
       { status: 500 }
     )
-  } finally {
-    if (connection) await connection.end()
   }
 }
 
@@ -125,7 +108,6 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  let connection
   try {
     const { id } = await params
     const body = await request.json()
@@ -139,10 +121,8 @@ export async function PUT(
       )
     }
 
-    connection = await mysql.createConnection(dbConfig)
-
     // 관리자 확인
-    const [users] = await connection.execute(
+    const users = await query(
       'SELECT user_id_email FROM users WHERE id = ?',
       [userId]
     )
@@ -185,7 +165,7 @@ export async function PUT(
 
     updateParams.push(id)
 
-    await connection.execute(
+    await query(
       `UPDATE facility_requests 
        SET ${updates.join(', ')}, updated_at = NOW()
        WHERE id = ?`,
@@ -199,8 +179,6 @@ export async function PUT(
       { message: '요청 업데이트 중 오류가 발생했습니다.' },
       { status: 500 }
     )
-  } finally {
-    if (connection) await connection.end()
   }
 }
 
@@ -209,7 +187,6 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  let connection
   try {
     const { id } = await params
     const userId = request.headers.get('x-user-id')
@@ -221,10 +198,8 @@ export async function DELETE(
       )
     }
 
-    connection = await mysql.createConnection(dbConfig)
-
     // 관리자 확인
-    const [users] = await connection.execute(
+    const users = await query(
       'SELECT user_id_email FROM users WHERE id = ?',
       [userId]
     )
@@ -236,7 +211,7 @@ export async function DELETE(
       )
     }
 
-    await connection.execute('DELETE FROM facility_requests WHERE id = ?', [id])
+    await query('DELETE FROM facility_requests WHERE id = ?', [id])
 
     return NextResponse.json({ message: '요청이 삭제되었습니다.' })
   } catch (error) {
@@ -245,8 +220,5 @@ export async function DELETE(
       { message: '요청 삭제 중 오류가 발생했습니다.' },
       { status: 500 }
     )
-  } finally {
-    if (connection) await connection.end()
   }
 }
-

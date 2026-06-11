@@ -5,11 +5,11 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Search, Users, Info, Star, Phone, Clock } from "lucide-react"
 import { PartnerLogoSlider } from "@/components/partner-logo-slider"
-import { motion, useScroll, useTransform, useSpring } from "framer-motion"
+import { motion, useScroll, useTransform, useSpring, Variants } from "framer-motion"
 import { useRef, useState, useEffect } from "react"
 
 // 애니메이션 variants
-const fadeInUp = {
+const fadeInUp: Variants = {
   hidden: { 
     opacity: 0, 
     y: 60 
@@ -19,12 +19,12 @@ const fadeInUp = {
     y: 0,
     transition: {
       duration: 0.6,
-      ease: [0.16, 1, 0.3, 1] // 부드러운 easing (애플 스타일)
+      ease: [0.16, 1, 0.3, 1] as any // 부드러운 easing (애플 스타일)
     }
   }
 }
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -36,7 +36,7 @@ const staggerContainer = {
 }
 
 // 스크롤 방향에 따른 카드 애니메이션 variants
-const createCardVariants = (scrollDirection: 'down' | 'up') => ({
+const createCardVariants = (scrollDirection: 'down' | 'up'): Variants => ({
   hidden: { 
     opacity: 0, 
     y: scrollDirection === 'down' ? -40 : 40 
@@ -46,7 +46,7 @@ const createCardVariants = (scrollDirection: 'down' | 'up') => ({
     y: 0,
     transition: {
       duration: 0.8,
-      ease: [0.25, 0.46, 0.45, 0.94] // 더 부드러운 easing
+      ease: [0.25, 0.46, 0.45, 0.94] as any // 더 부드러운 easing
     }
   }
 })

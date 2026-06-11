@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * profile_image_url 컬럼을 TEXT 타입으로 변경하는 스크립트
  * Base64 데이터 URI 저장을 위해 필요합니다.
@@ -32,10 +33,10 @@ try {
 
 // Railway DB 연결 설정 (51173 포트)
 const dbConfig = {
-  host: process.env.RAILWAY_HOST || "nozomi.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST || process.env.RAILWAY_HOST,
   port: Number(process.env.RAILWAY_PORT) || 51173,
   user: process.env.RAILWAY_USER || "root",
-  password: process.env.RAILWAY_PASSWORD || "lRzqwghWSchqdRyErESveHwVyKYUfhME",
+  password: process.env.RAILWAY_PASSWORD || process.env.RAILWAY_PASSWORD,
   database: process.env.RAILWAY_DATABASE || "railway",
 }
 

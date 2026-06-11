@@ -1,21 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import mysql from 'mysql2/promise'
-
-// Railway DB 설정 (51173 포트 - 통합 DB)
-// Vercel 환경 변수: RAILWAY_HOST, RAILWAY_PORT, RAILWAY_USER, RAILWAY_PASSWORD, RAILWAY_DATABASE
-// createConnection에서는 connectTimeout만 지원됨
-const dbConfig = {
-  host: process.env.RAILWAY_HOST || process.env.RAILWAY_REVIEWS_HOST || "nozomi.proxy.rlwy.net",
-  port: Number(process.env.RAILWAY_PORT || process.env.RAILWAY_REVIEWS_PORT) || 51173,
-  user: process.env.RAILWAY_USER || process.env.RAILWAY_REVIEWS_USER || "root",
-  password: process.env.RAILWAY_PASSWORD || process.env.RAILWAY_REVIEWS_PASSWORD || "lRzqwghWSchqdRyErESveHwVyKYUfhME",
-  database: process.env.RAILWAY_DATABASE || process.env.RAILWAY_REVIEWS_DATABASE || "railway",
-  connectTimeout: 10000,
-}
+import { query } from '@/src/lib/db'
 
 // GET: 요청 목록 조회 (관리자용)
 export async function GET(request: NextRequest) {
-  let connection
   try {
     // 관리자 인증 확인
     const userId = request.headers.get('x-user-id')
@@ -27,8 +14,7 @@ export async function GET(request: NextRequest) {
     }
 
     // 관리자 확인
-    connection = await mysql.createConnection(dbConfig)
-    const [users] = await connection.execute(
+    const users = await query(
       'SELECT user_id_email FROM users WHERE id = ?',
       [userId]
     )
@@ -46,7 +32,7 @@ export async function GET(request: NextRequest) {
     const requestType = searchParams.get('requestType') // 'user', 'facility_manager', null (전체)
 
     // 요청 목록 조회
-    let query = `
+    let queryStr = `
       SELECT 
         fr.id,
         fr.request_type,
@@ -75,18 +61,18 @@ export async function GET(request: NextRequest) {
     const params: any[] = []
 
     if (status) {
-      query += ' AND fr.status = ?'
+      queryStr += ' AND fr.status = ?'
       params.push(status)
     }
 
     if (requestType) {
-      query += ' AND fr.request_type = ?'
+      queryStr += ' AND fr.request_type = ?'
       params.push(requestType)
     }
 
-    query += ' ORDER BY fr.created_at DESC'
+    queryStr += ' ORDER BY fr.created_at DESC'
 
-    const [requests] = await connection.execute(query, params)
+    const requests = await query(queryStr, params)
 
     // JSON 필드 파싱
     const parsedRequests = (requests as any[]).map((req) => {
@@ -139,14 +125,11 @@ export async function GET(request: NextRequest) {
       { message: '요청 목록 조회 중 오류가 발생했습니다.' },
       { status: 500 }
     )
-  } finally {
-    if (connection) await connection.end()
   }
 }
 
 // POST: 새로운 요청 생성
 export async function POST(request: NextRequest) {
-  let connection
   try {
     const body = await request.json()
     const {
@@ -187,10 +170,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    connection = await mysql.createConnection(dbConfig)
-
     // 사용자 존재 확인
-    const [users] = await connection.execute(
+    const users = await query(
       'SELECT id FROM users WHERE id = ?',
       [userId]
     )
@@ -208,7 +189,7 @@ export async function POST(request: NextRequest) {
     const facilityImagesJson = facilityImages && facilityImages.length > 0 ? JSON.stringify(facilityImages) : null
 
     // 요청 생성
-    const [result] = await connection.execute(
+    const result = await query(
       `INSERT INTO facility_requests (
         request_type, facility_name, request_category, content, attachment_url,
         business_registration_url, representative_name, phone, operating_hours,
@@ -241,8 +222,5 @@ export async function POST(request: NextRequest) {
       { message: '요청 제출 중 오류가 발생했습니다.' },
       { status: 500 }
     )
-  } finally {
-    if (connection) await connection.end()
   }
 }
-

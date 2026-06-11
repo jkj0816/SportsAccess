@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * Railway MySQL에 users 테이블 생성 스크립트
  * API 라우트와 동일한 DB에 테이블 생성
@@ -29,12 +30,12 @@ try {
 
 // Railway DB 연결 설정 (API 라우트와 동일)
 const dbConfig = {
-  host: process.env.RAILWAY_HOST || "caboose.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST || process.env.RAILWAY_HOST,
   port: Number(process.env.RAILWAY_PORT) || 44225,
   user: process.env.RAILWAY_USER || "root",
   password:
     process.env.RAILWAY_PASSWORD ||
-    "OYtPVGecIvjzArpQfMWwRNyyXnEfsXaD",
+    process.env.RAILWAY_PASSWORD,
   database: process.env.RAILWAY_DATABASE || "railway",
 }
 

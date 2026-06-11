@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * 44225 Railway에서 51173 Railway로 모든 테이블과 데이터 마이그레이션
  * 
@@ -32,19 +33,19 @@ try {
 
 // 44225 Railway (소스 DB)
 const sourceDbConfig = {
-  host: "caboose.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST,
   port: 44225,
   user: "root",
-  password: "OYtPVGecIvjzArpQfMWwRNyyXnEfsXaD",
+  password: process.env.RAILWAY_PASSWORD,
   database: "railway",
 }
 
 // 51173 Railway (타겟 DB)
 const targetDbConfig = {
-  host: "nozomi.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST,
   port: 51173,
   user: "root",
-  password: "lRzqwghWSchqdRyErESveHwVyKYUfhME",
+  password: process.env.RAILWAY_PASSWORD,
   database: "railway",
 }
 

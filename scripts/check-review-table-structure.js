@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * facility_reviews 테이블 구조 확인
  */
@@ -5,10 +6,10 @@
 const mysql = require("mysql2/promise")
 
 const railwayDbConfig = {
-  host: "nozomi.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST,
   port: 51173,
   user: "root",
-  password: "lRzqwghWSchqdRyErESveHwVyKYUfhME",
+  password: process.env.RAILWAY_PASSWORD,
   database: "railway",
 }
 

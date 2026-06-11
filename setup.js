@@ -1,29 +1,24 @@
 // setup.js
+require('dotenv').config();
 const mysql = require('mysql2');
 
-// Railway의 공개 연결 문자열 (Variables 탭에서 확인)
-// 예시: mysql://root:password@containers-us-west-xxx.railway.app:3306/railway
-const connectionUrl = 'mysql://root:lRzqwghWSchqdRyErESveHwVyKYUfhME@nozomi.proxy.rlwy.net:51173/railway';
+// DB 설정 가져오기
+const config = {
+  host: process.env.RAILWAY_HOST || 'process.env.RAILWAY_HOST',
+  port: Number(process.env.RAILWAY_PORT) || 51173,
+  user: process.env.RAILWAY_USER || 'root',
+  password: process.env.RAILWAY_PASSWORD,
+  database: process.env.RAILWAY_DATABASE || 'railway',
+};
 
-// 연결 문자열 파싱 함수
-function parseConnectionString(url) {
-  const match = url.match(/mysql:\/\/([^:]+):([^@]+)@([^:]+):(\d+)\/(.+)/);
-  if (!match) {
-    throw new Error('Invalid MySQL connection string');
-  }
-  
-  return {
-    host: match[3],
-    port: parseInt(match[4], 10),
-    user: match[1],
-    password: match[2],
-    database: match[5],
-  };
+if (!config.password) {
+  console.error('❌ RAILWAY_PASSWORD 환경 변수가 설정되지 않았습니다.');
+  process.exit(1);
 }
 
 // DB 연결 설정
-const config = parseConnectionString(connectionUrl);
 const connection = mysql.createConnection(config);
+
 
 const createTableSQL = `
 CREATE TABLE IF NOT EXISTS users (

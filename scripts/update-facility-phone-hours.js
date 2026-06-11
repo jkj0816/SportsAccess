@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * 시설 테이블에 hours 컬럼 추가 및 실제 데이터 업데이트 스크립트
  * 
@@ -31,10 +32,10 @@ try {
 
 // Railway DB 연결 설정 (51173 포트)
 const dbConfig = {
-  host: process.env.RAILWAY_HOST || "nozomi.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST || process.env.RAILWAY_HOST,
   port: Number(process.env.RAILWAY_PORT) || 51173,
   user: process.env.RAILWAY_USER || "root",
-  password: process.env.RAILWAY_PASSWORD || "lRzqwghWSchqdRyErESveHwVyKYUfhME",
+  password: process.env.RAILWAY_PASSWORD || process.env.RAILWAY_PASSWORD,
   database: process.env.RAILWAY_DATABASE || "railway",
 }
 

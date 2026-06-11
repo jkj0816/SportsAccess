@@ -17,15 +17,15 @@ function parseConnectionString(url: string) {
 }
 
 // DB 설정 가져오기 (RAILWAY_* 변수 우선, DATABASE_URL 대체)
-function getDbConfig() {
+export function getDbConfig() {
   // RAILWAY_* 환경 변수가 있으면 사용
   if (process.env.RAILWAY_HOST || process.env.RAILWAY_REVIEWS_HOST) {
     return {
-      host: process.env.RAILWAY_HOST || process.env.RAILWAY_REVIEWS_HOST || 'nozomi.proxy.rlwy.net',
-      port: Number(process.env.RAILWAY_PORT || process.env.RAILWAY_REVIEWS_PORT) || 51173,
-      user: process.env.RAILWAY_USER || process.env.RAILWAY_REVIEWS_USER || 'root',
-      password: process.env.RAILWAY_PASSWORD || process.env.RAILWAY_REVIEWS_PASSWORD || 'lRzqwghWSchqdRyErESveHwVyKYUfhME',
-      database: process.env.RAILWAY_DATABASE || process.env.RAILWAY_REVIEWS_DATABASE || 'railway',
+      host: process.env.RAILWAY_HOST || process.env.RAILWAY_REVIEWS_HOST,
+      port: Number(process.env.RAILWAY_PORT || process.env.RAILWAY_REVIEWS_PORT),
+      user: process.env.RAILWAY_USER || process.env.RAILWAY_REVIEWS_USER,
+      password: process.env.RAILWAY_PASSWORD || process.env.RAILWAY_REVIEWS_PASSWORD,
+      database: process.env.RAILWAY_DATABASE || process.env.RAILWAY_REVIEWS_DATABASE,
     };
   }
   
@@ -35,13 +35,13 @@ function getDbConfig() {
     return parseConnectionString(databaseUrl);
   }
   
-  // 기본값 사용 (51173 Railway)
+  // 기본값 (로컬 환경 등에서 환경 변수가 없을 경우 에러 방지를 위해 최소한의 구조 유지)
   return {
-    host: 'nozomi.proxy.rlwy.net',
-    port: 51173,
-    user: 'root',
-    password: 'lRzqwghWSchqdRyErESveHwVyKYUfhME',
-    database: 'railway',
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT) || 3306,
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_DATABASE || 'sportsaccess',
   };
 }
 

@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * Railway DB에 직접 리뷰 데이터 삽입 스크립트
  * 사용자가 보는 Railway 인터페이스의 실제 DB에 데이터 삽입
@@ -30,12 +31,12 @@ try {
 
 // Railway DB 연결 설정
 const dbConfig = {
-  host: process.env.RAILWAY_HOST || "caboose.proxy.rlwy.net",
+  host: process.env.RAILWAY_HOST || process.env.RAILWAY_HOST,
   port: Number(process.env.RAILWAY_PORT) || 44225,
   user: process.env.RAILWAY_USER || "root",
   password:
     process.env.RAILWAY_PASSWORD ||
-    "OYtPVGecIvjzArpQfMWwRNyyXnEfsXaD",
+    process.env.RAILWAY_PASSWORD,
   database: process.env.RAILWAY_DATABASE || "railway",
 }
 

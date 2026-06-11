@@ -1,3 +1,4 @@
+require("dotenv").config();
 /**
  * Railway DB에 직접 리뷰 데이터 삽입 스크립트
  * setup.js와 동일한 DB 연결 정보 사용
@@ -8,7 +9,7 @@ const fs = require("fs")
 const path = require("path")
 
 // setup.js와 동일한 연결 정보 사용
-const connectionUrl = 'mysql://root:lRzqwghWSchqdRyErESveHwVyKYUfhME@nozomi.proxy.rlwy.net:51173/railway';
+const connectionUrl = 'mysql://root:process.env.RAILWAY_PASSWORD@process.env.RAILWAY_HOST:51173/railway';
 
 function parseConnectionString(url) {
   const match = url.match(/mysql:\/\/([^:]+):([^@]+)@([^:]+):(\d+)\/(.+)/);
